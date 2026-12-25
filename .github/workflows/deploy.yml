@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Build documentation
-        run: pnpm run build
+        run: pnpm run typedoc
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

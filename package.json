@@ -16,7 +16,7 @@
   "scripts": {
     "test": "tsc",
     "watch": "tsc -w",
-    "build": "typedoc types/*"
+    "typedoc": "typedoc types/*"
   },
   "repository": {
     "type": "git",

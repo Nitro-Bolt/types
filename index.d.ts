@@ -31,6 +31,10 @@ declare module 'scratch-storage' {
   export = ScratchStorage;
 }
 
+declare module '@nitro-bolt/scratch-storage' {
+  export = ScratchStorage;
+}
+
 declare module 'scratch-parser' {
   export = ScratchParser;
 }

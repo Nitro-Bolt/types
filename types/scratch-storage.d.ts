@@ -11,6 +11,7 @@ declare namespace ScratchStorage {
 
     // NB
     OGG = 'ogg',
+    ANY = '*',
 
     JPG = 'jpg',
     JSON = 'json',
@@ -32,6 +33,9 @@ declare namespace ScratchStorage {
   namespace AssetType {
     // TW
     const Font: AssetType;
+
+    // NB
+    const Asset: AssetType & {name: 'Asset'};
 
     const ImageBitmap: AssetType;
     const ImageVector: AssetType;
@@ -84,6 +88,9 @@ declare class ScratchStorage {
   get AssetType(): typeof ScratchStorage.AssetType;
   get DataFormat(): typeof ScratchStorage.DataFormat;
 
+  /** Compute the lowercase MD5 digest of data. Strings are encoded as UTF-8. */
+  md5(data: ArrayBuffer | ArrayBufferView | string | number[]): string;
+
   _helpers: ScratchStorage.Helper[];
   addHelper(helper: ScratchStorage.Helper, priority?: number): void;
 
@@ -103,6 +110,8 @@ declare class ScratchStorage {
 
   createAsset(assetType: ScratchStorage.AssetType, dataFormat: ScratchStorage.DataFormat, data: Uint8Array, assetId: null, generateId: true): ScratchStorage.Asset;
   createAsset(assetType: ScratchStorage.AssetType, dataFormat: ScratchStorage.DataFormat, data: Uint8Array, assetId: string, generateId?: boolean): ScratchStorage.Asset;
+  createAsset(assetType: typeof ScratchStorage.AssetType.Asset, dataFormat: null | undefined, data: Uint8Array, assetId: null, generateId: true): ScratchStorage.Asset;
+  createAsset(assetType: typeof ScratchStorage.AssetType.Asset, dataFormat: null | undefined, data: Uint8Array, assetId: string, generateId?: boolean): ScratchStorage.Asset;
 
   addWebStore(types: ScratchStorage.AssetType[], getFunction: ScratchStorage.UrlFunction, createFunction?: ScratchStorage.UrlFunction, updateFunction?: ScratchStorage.UrlFunction): void;
 
